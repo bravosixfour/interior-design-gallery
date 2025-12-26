@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interior Design Inspiration - Japandi & Moroccan</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10,10,10,0.95);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav h1 {
+            font-size: 1.3rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: #c9a96e;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: #c9a96e; }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(ellipse at center, #1a1a1a 0%, #0a0a0a 100%);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="%23333"/></svg>');
+            background-size: 50px 50px;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            font-weight: 100;
+            letter-spacing: 15px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #c9a96e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: #c9a96e;
+            border-radius: 50%;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        @keyframes scroll {
+            0% { opacity: 1; top: 8px; }
+            100% { opacity: 0; top: 30px; }
+        }
+
+        /* Sections */
+        .section {
+            padding: 120px 60px;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            font-weight: 100;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section-header .subtitle {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .section-header .line {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #c9a96e, transparent);
+            margin: 30px auto;
+        }
+
+        /* Japandi specific */
+        .japandi { background: linear-gradient(180deg, #0a0a0a 0%, #151510 100%); }
+        .japandi .section-header h2 { color: #e8dcc8; }
+
+        /* Moroccan specific */
+        .moroccan { background: linear-gradient(180deg, #0a0a0a 0%, #10080a 100%); }
+        .moroccan .section-header h2 { color: #c9a96e; }
+
+        /* Room Category */
+        .room-category {
+            margin-bottom: 100px;
+        }
+
+        .room-category h3 {
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            padding-left: 20px;
+            border-left: 3px solid #c9a96e;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Image Grid */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .image-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            aspect-ratio: 16/10;
+            cursor: pointer;
+            background: #111;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.3s;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .image-card .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+        }
+
+        .image-card:hover .overlay { opacity: 1; }
+
+        .image-card .overlay span {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Featured/Wallpaper Grid */
+        .featured-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .featured-grid .image-card:first-child {
+            aspect-ratio: 21/10;
+        }
+
+        /* Comparison */
+        .comparison {
+            background: #111;
+            padding: 120px 60px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .comparison-card h3 {
+            font-size: 2rem;
+            font-weight: 200;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .comparison-card.japandi-card h3 { color: #e8dcc8; }
+        .comparison-card.moroccan-card h3 { color: #c9a96e; }
+
+        .comparison-card ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .comparison-card li {
+            padding: 12px 0;
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .comparison-card li:last-child { border: none; }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.97);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+        }
+
+        .lightbox.active { display: flex; }
+
+        .lightbox img {
+            max-width: 95%;
+            max-height: 95%;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .lightbox .close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 2.5rem;
+            color: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox .close:hover { color: #fff; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 80px 40px;
+            background: #050505;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        footer p {
+            color: rgba(255,255,255,0.3);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+
+        footer .highlight { color: #c9a96e; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .image-grid { grid-template-columns: 1fr; }
+            .featured-grid { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 3rem; letter-spacing: 8px; }
+            .section { padding: 80px 30px; }
+            .comparison-grid { grid-template-columns: 1fr; gap: 60px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav { padding: 15px 20px; }
+            .nav-links { gap: 20px; }
+            .nav-links a { font-size: 0.7rem; }
+            .section-header h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav">
+        <h1>INTERIOR DESIGN</h1>
+        <div class="nav-links">
+            <a href="#japandi">Japandi</a>
+            <a href="#moroccan">Moroccan</a>
+            <a href="#comparison">Compare</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>DESIGN</h1>
+            <p>Japandi & Moroccan Interior Inspiration</p>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- JAPANDI SECTION -->
+    <section id="japandi" class="section japandi">
+        <div class="section-header">
+            <h2>JAPANDI</h2>
+            <div class="line"></div>
+            <p class="subtitle">Japanese Minimalism meets Scandinavian Warmth</p>
+        </div>
+
+        <div class="room-category">
+            <h3>Living Room</h3>
+            <div class="image-grid">
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Japandi-Images/Living-Room/japandi-living-1.png" alt="Japandi Living Room">
+                    <div class="overlay"><span>Warm Wood & Linen</span></div>
+                </div>
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Japandi-Images/Living-Room/japandi-living-2.png" alt="Japandi Living Room 2">
+                    <div class="overlay"><span>Cozy Minimalism</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-category">
+            <h3>Bedroom</h3>
+            <div class="image-grid">
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Japandi-Images/Bedroom/japandi-bedroom-1.png" alt="Japandi Bedroom">
+                    <div class="overlay"><span>Zen Retreat</span></div>
+                </div>
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Japandi-Images/Bedroom/japandi-bedroom-2.png" alt="Japandi Bedroom 2">
+                    <div class="overlay"><span>Reading Nook</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-category">
+            <h3>Dining Room</h3>
+            <div class="image-grid">
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Japandi-Images/Dining-Room/japandi-dining-1.png" alt="Japandi Dining">
+                    <div class="overlay"><span>Oak & Ceramics</span></div>
+                </div>
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Japandi-Images/Dining-Room/japandi-dining-2.png" alt="Japandi Dining 2">
+                    <div class="overlay"><span>Kitchen Dining</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-category">
+            <h3>Bathroom</h3>
+            <div class="image-grid">
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Japandi-Images/Bathroom/japandi-bathroom-1.png" alt="Japandi Bathroom">
+                    <div class="overlay"><span>Wooden Soaking Tub</span></div>
+                </div>
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Japandi-Images/Bathroom/japandi-bathroom-2.png" alt="Japandi Bathroom 2">
+                    <div class="overlay"><span>Zen Powder Room</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-category">
+            <h3>Budget-Friendly Ideas</h3>
+            <div class="image-grid">
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Japandi-Images/Budget-Ideas/japandi-budget-1.png" alt="Japandi Budget">
+                    <div class="overlay"><span>DIY Styling</span></div>
+                </div>
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Japandi-Images/Budget-Ideas/japandi-budget-2.png" alt="Japandi Budget 2">
+                    <div class="overlay"><span>Simple Accents</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-category">
+            <h3>4K Wallpapers</h3>
+            <div class="featured-grid">
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Japandi-Images/4K-Wallpapers/japandi-wallpaper-1.png" alt="Japandi Wallpaper">
+                    <div class="overlay"><span>Panoramic View</span></div>
+                </div>
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Japandi-Images/4K-Wallpapers/japandi-wallpaper-2.png" alt="Japandi Wallpaper 2">
+                    <div class="overlay"><span>Tatami Room</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MOROCCAN SECTION -->
+    <section id="moroccan" class="section moroccan">
+        <div class="section-header">
+            <h2>MOROCCAN</h2>
+            <div class="line"></div>
+            <p class="subtitle">Rich Colors, Intricate Patterns & Exotic Elegance</p>
+        </div>
+
+        <div class="room-category">
+            <h3>Living Room</h3>
+            <div class="image-grid">
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Moroccan-Images/Living-Room/moroccan-living-1.png" alt="Moroccan Living Room">
+                    <div class="overlay"><span>Riad Elegance</span></div>
+                </div>
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Moroccan-Images/Living-Room/moroccan-living-2.png" alt="Moroccan Living Room 2">
+                    <div class="overlay"><span>Courtyard Oasis</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-category">
+            <h3>Bedroom</h3>
+            <div class="image-grid">
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Moroccan-Images/Bedroom/moroccan-bedroom-1.png" alt="Moroccan Bedroom">
+                    <div class="overlay"><span>Carved Headboard</span></div>
+                </div>
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Moroccan-Images/Bedroom/moroccan-bedroom-2.png" alt="Moroccan Bedroom 2">
+                    <div class="overlay"><span>Canopy Dreams</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-category">
+            <h3>Dining Room</h3>
+            <div class="image-grid">
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Moroccan-Images/Dining-Room/moroccan-dining-1.png" alt="Moroccan Dining">
+                    <div class="overlay"><span>Floor Seating</span></div>
+                </div>
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Moroccan-Images/Dining-Room/moroccan-dining-2.png" alt="Moroccan Dining 2">
+                    <div class="overlay"><span>Tea Room</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-category">
+            <h3>Bathroom</h3>
+            <div class="image-grid">
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Moroccan-Images/Bathroom/moroccan-bathroom-1.png" alt="Moroccan Bathroom">
+                    <div class="overlay"><span>Zellige Tiles</span></div>
+                </div>
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Moroccan-Images/Bathroom/moroccan-bathroom-2.png" alt="Moroccan Bathroom 2">
+                    <div class="overlay"><span>Hammam Style</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-category">
+            <h3>Budget-Friendly Ideas</h3>
+            <div class="image-grid">
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Moroccan-Images/Budget-Ideas/moroccan-budget-1.png" alt="Moroccan Budget">
+                    <div class="overlay"><span>Accent Pieces</span></div>
+                </div>
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Moroccan-Images/Budget-Ideas/moroccan-budget-2.png" alt="Moroccan Budget 2">
+                    <div class="overlay"><span>Textile Focus</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-category">
+            <h3>4K Wallpapers</h3>
+            <div class="featured-grid">
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Moroccan-Images/4K-Wallpapers/moroccan-wallpaper-1.png" alt="Moroccan Wallpaper">
+                    <div class="overlay"><span>Riad Courtyard</span></div>
+                </div>
+                <div class="image-card" onclick="openLightbox(this)">
+                    <img src="Moroccan-Images/4K-Wallpapers/moroccan-wallpaper-2.png" alt="Moroccan Wallpaper 2">
+                    <div class="overlay"><span>Palace Interior</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARISON SECTION -->
+    <section id="comparison" class="comparison">
+        <div class="section-header">
+            <h2>STYLE COMPARISON</h2>
+            <div class="line"></div>
+            <p class="subtitle">Two Philosophies of Beauty</p>
+        </div>
+
+        <div class="comparison-grid">
+            <div class="comparison-card japandi-card">
+                <h3>JAPANDI</h3>
+                <ul>
+                    <li>Neutral earth tones</li>
+                    <li>Clean, minimal lines</li>
+                    <li>Natural wood & linen</li>
+                    <li>Wabi-sabi imperfection</li>
+                    <li>Functional simplicity</li>
+                    <li>Zen tranquility</li>
+                    <li>Less is more</li>
+                </ul>
+            </div>
+            <div class="comparison-card moroccan-card">
+                <h3>MOROCCAN</h3>
+                <ul>
+                    <li>Rich jewel tones</li>
+                    <li>Ornate geometric patterns</li>
+                    <li>Zellige tiles & brass</li>
+                    <li>Intricate craftsmanship</li>
+                    <li>Layered textiles</li>
+                    <li>Exotic warmth</li>
+                    <li>More is more</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Images generated with <span class="highlight">Qwen-Image</span> by Alibaba via Replicate</p>
+        <p style="margin-top: 15px;">Created December 2025</p>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="close">&times;</span>
+        <img id="lightbox-img" src="" alt="Full size">
+    </div>
+
+    <script>
+        function openLightbox(el) {
+            const img = el.querySelector('img');
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+
+</body>
+</html>
